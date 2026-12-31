@@ -1,8 +1,7 @@
-/* N. Martin Mbithi, portfolio stylesheet. Dark charcoal theme, burgundy and cognac accents. */
+/* S7. M4r71N, portfolio stylesheet. Dark charcoal theme, burgundy and cognac accents. */
 
 :root {
-  /* Palette taken from the portrait outfit: charcoal shirt and trousers,
-     burgundy tie, cognac shoes, silver watch. */
+  /* Charcoal base with burgundy, cognac and silver accents. */
   --bg: #100e10;
   --bg-rgb: 16, 14, 16;
   --bg-elev: #171418;
@@ -13,7 +12,7 @@
   --text: #efeae6;
   --text-dim: #b5ada9;
   --text-muted: #8f8784;
-  /* Tie burgundy. --wine is the true colour for fills; --accent is the same
+  /* Burgundy. --wine is the true colour for fills; --accent is the same
      hue lifted for text so it clears contrast on the dark background. */
   --wine: #9e1f36;
   --wine-hover: #b52a43;
@@ -23,7 +22,7 @@
   --accent-dim: #9e1f36;
   --accent-soft: rgba(158, 31, 54, 0.2);
   --accent-glow: rgba(158, 31, 54, 0.45);
-  /* Shoe cognac, used for numbers, dates and secondary labels. */
+  /* Cognac, used for numbers, dates and secondary labels. */
   --tan: #d08a5c;
   --tan-rgb: 208, 138, 92;
   --silver: #b9b8bf;
@@ -331,36 +330,50 @@ img { max-width: 100%; height: auto; display: block; }
   margin-top: 0.5rem;
 }
 
-/* Portrait */
-.hero-portrait {
-  margin: 0 0 0 auto;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  max-width: 400px;
-}
-.hero-portrait img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center top; }
-@media (max-width: 959px) { .hero-portrait { margin: 0; max-width: 320px; } }
-
-/* Social rail */
-.social {
-  display: inline-flex;
-  gap: 0.5rem;
-  margin-top: 2rem;
-}
-.social a {
-  display: inline-grid;
+/* Redacted portrait */
+.hero-redacted { margin: 0 0 0 auto; max-width: 360px; width: 100%; }
+@media (max-width: 959px) { .hero-redacted { margin: 0; max-width: 300px; } }
+.redacted-frame {
+  position: relative;
+  display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  color: var(--text-dim);
-  background: var(--bg-elev);
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  aspect-ratio: 3/4;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-strong);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, rgba(var(--accent-rgb), 0.05) 14px 28px),
+    var(--bg-elev);
+  overflow: hidden;
 }
-.social a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
-.social a svg { width: 16px; height: 16px; }
+.redacted-q {
+  font-family: var(--font-mono);
+  font-size: clamp(6rem, 18vw, 9rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--border-strong);
+}
+.redacted-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  padding: 0.35rem 1rem;
+  border: 3px solid var(--accent);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(var(--bg-rgb), 0.75);
+}
+.hero-redacted figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
 
 /* Timeline */
 .timeline {
@@ -614,8 +627,8 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .case-link:hover { text-decoration: underline; }
 
-/* iGrid017: overview beside a contribution panel */
-.igrid-feature {
+/* Feature project: overview beside a contribution panel */
+.platform-feature {
   display: grid;
   grid-template-columns: 1fr;
   border: 1px solid rgba(var(--accent-rgb), 0.35);
@@ -624,17 +637,17 @@ img { max-width: 100%; height: auto; display: block; }
   overflow: hidden;
   scroll-margin-top: 90px;
 }
-@media (min-width: 960px) { .igrid-feature { grid-template-columns: 1.35fr 1fr; } }
-.igrid-main, .igrid-side { padding: clamp(1.5rem, 3vw, 2.25rem); }
-.igrid-side {
+@media (min-width: 960px) { .platform-feature { grid-template-columns: 1.35fr 1fr; } }
+.platform-main, .platform-side { padding: clamp(1.5rem, 3vw, 2.25rem); }
+.platform-side {
   display: flex;
   flex-direction: column;
   background: var(--bg-elev);
   border-top: 1px solid var(--border);
 }
-@media (min-width: 960px) { .igrid-side { border-top: 0; border-left: 1px solid var(--border); } }
-.igrid-feature p { font-size: 0.97rem; line-height: 1.7; }
-.igrid-side .case-link { margin-top: auto; padding-top: 0.5rem; }
+@media (min-width: 960px) { .platform-side { border-top: 0; border-left: 1px solid var(--border); } }
+.platform-feature p { font-size: 0.97rem; line-height: 1.7; }
+.platform-side .case-link { margin-top: auto; padding-top: 0.5rem; }
 .feature-label {
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -713,14 +726,6 @@ img { max-width: 100%; height: auto; display: block; }
   color: inherit;
   transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
 }
-.cat-thumb {
-  display: block;
-  aspect-ratio: 16/9;
-  background: var(--bg-elev);
-  padding: 0.6rem;
-  border-bottom: 1px solid var(--border);
-}
-.cat-thumb img { width: 100%; height: 100%; object-fit: contain; border-radius: 3px; }
 .cat-body { display: grid; gap: 0.45rem; padding: 1rem 1.1rem 1.2rem; }
 .cat-body h3 { margin: 0; font-size: 1rem; }
 .cat-body h3 a { color: var(--text); }
